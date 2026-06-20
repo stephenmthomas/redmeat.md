@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>REDMEAT.MD</title>
+<style>
+:root{
+  --bg:#0b0f14;
+  --bg-grad-top:#121d2a;
+  --bg-grad-start:#070a0f;
+  --bg-grad-mid:#101926;
+  --bg-grad-end:#0a1119;
+  --bg-panel-alpha:rgba(13,19,27,.72);
+  --bg-header:rgba(10,15,21,.85);
+  --bg-input:#0b1118;
+  --bg-code:#080c11;
+  --bg-section:rgba(17,24,34,.82);
+  --bg-toolbar:rgba(12,18,26,.76);
+  --bg-workspace:#0d141d;
+  --bg-stage-1:#121d2a;
+  --bg-stage-2:#070b10;
+  --bg-toast:#111821;
+  --bg-tab-active:#223247;
+  --bg-block:#0c131b;
+  --bg-tb:rgba(26,28,34,0.95);
+
+  --panel:#111821;
+  --panel2:#16212d;
+  --ink:#d8e2ee;
+  --muted:#8fa3b8;
+  --line:#263546;
+  --accent:#398028;
+  --accent2:#452988;
+  --danger:#ff7b72;
+  --warn:#f2cc60;
+
+  --line-hover:#3d5b78;
+  --line-tb:rgba(68,72,90,0.9);
+  --line-kbd:#111;
+  --tab-border:#4b6b8d;
+  --toast-border:#36506b;
+  --orb-shadow:rgba(88,166,255,.25);
+
+  --shadow:0 12px 42px rgba(0,0,0,.35);
+  --shadow-preview:0 18px 60px rgba(0,0,0,.45);
+  --shadow-tb:0 3px 12px rgba(0,0,0,.5);
+
+  --margin-xs:3px;
+  --margin-s:6px;
+  --margin-m:9px;
+  --margin-l:12px;
+  --margin-xl:15px;
+
+  --padding-xs:3px;
+  --padding-s:6px;
+  --padding-m:9px;
+  --padding-l:12px;
+  --padding-xl:18px;
+
+  --radius-xs:0px;
+  --radius-s:1px;
+  --radius-m:2px;
+  --radius-l:3px;
+  --radius-xl:4px;
+  --radius-pill:999px;
+
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+}
+
+*{box-sizing:border-box}
+
+
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);overflow:hidden}
+header{display:flex;align-items:center;justify-content:space-between;padding:var(--padding-l) var(--padding-xl);border-bottom:1px solid var(--line);background:var(--bg-header);backdrop-filter:blur(12px)}
+
+button,input,select,textarea{font:inherit;color:inherit}
+
+h1{font-size:16px;margin:0}
+.sub{font-size:12px;color:var(--muted);margin-top:var(--margin-xs)}
+.topBtns{display:flex;gap:var(--margin-m);flex-wrap:wrap;justify-content:flex-end}
+
+button{border:1px solid var(--line);background:var(--panel);border-radius:var(--radius-m);padding:var(--padding-m);cursor:pointer}
+button:hover{border-color:var(--line-hover)}
+button.primary{background:var(--accent);border-color:var(--accent)}
+button.blue{background:var(--accent2);border-color:var(--accent2)}
+button.danger{background:var(--danger);border-color:var(--danger)}
+
+main{display:grid;grid-template-columns:372px minmax(432px,1fr) 372px;min-height:0;flex:1;transition:grid-template-columns 2s ease, content-visibility 1200ms}
+main.collapse-left{grid-template-columns:48px minmax(432px,1fr) 372px; content-visibility:auto}
+main.collapse-right{grid-template-columns:372px minmax(432px,1fr) 48px; content-visibility:auto}
+main.collapse-both{grid-template-columns:48px minmax(432px,1fr) 48px; content-visibility:auto}
+.pane{min-height:0;border-right:1px solid var(--line);background:var(--bg-panel-alpha);display:flex;flex-direction:column;transition:all .3s ease;overflow:hidden}
+.pane.right{border-right:0;border-left:1px solid var(--line)}
+.pane.collapsed .scroll{display:none}
+.pane.collapsed .paneHead b{display:none}
+.pane.collapsed .paneHead .small{display:none}
+.paneCollapse{background:transparent;border:1px solid var(--line);padding:var(--padding-s);border-radius:var(--radius-m);cursor:pointer;display:flex;align-items:center;justify-content:center;min-width:32px}
+.paneCollapse:hover{border-color:var(--line-hover);background:var(--bg-block)}
+.paneCollapse svg{width:18px;height:18px;transition:transform .3s ease}
+.pane.collapsed .paneCollapse svg{transform:rotate(180deg)}
+.app{display:flex;flex-direction:column;height:100vh}
+.brand{display:flex;gap:var(--margin-l);align-items:center}
+.logo{width:39px;height:39px;border-radius:var(--radius-l);background:var(--accent);box-shadow:0 0 27px var(--orb-shadow)}
+.paneHead{padding:var(--padding-l);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:var(--margin-m);background:var(--bg-section)}
+.paneHead b{font-size:13px}
+.scroll{overflow:auto;padding:var(--padding-l)}
+
+.section{border:1px solid var(--line);border-radius:var(--radius-l);background:var(--bg-section);margin:var(--margin-xs);padding: var(--padding-m);box-shadow:var(--shadow)}
+.section .body{padding:var(--padding-l)}
+
+label{display:block;font-size:12px;color:var(--muted);margin:0 0 var(--margin-s)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:var(--margin-m)}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--margin-m)}
+.field{margin-bottom:var(--margin-m)}
+
+input[type="text"],input[type="number"],select,textarea{width:100%;border:1px solid var(--line);background:var(--bg-input);border-radius:var(--radius-m);padding:var(--padding-m);outline:none}
+textarea{resize:vertical;min-height:150px;font-family:var(--mono);font-size:12px;line-height:1.45}
+.small{font-size:12px;color:var(--muted)}
+
+input[type="color"]{width:100%;height:36px;border:1px solid var(--line);border-radius:var(--radius-m);background:var(--bg-input);padding:var(--padding-xs)}
+.check{display:flex;gap:var(--margin-m);align-items:center;margin:var(--margin-s) 0;color:var(--ink);font-size:13px}
+.check input{accent-color:var(--accent)}
+.center{display:grid;grid-template-rows:auto 1fr auto;min-width:0;min-height:0}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:var(--margin-m);padding:var(--padding-m) var(--padding-l);border-bottom:1px solid var(--line);background:var(--bg-toolbar)}
+.tabs{display:flex;gap:var(--margin-s)}
+.tab{font-size:12px;padding:var(--padding-s) var(--padding-m);border-radius:var(--radius-pill)}
+.tab.active{background:var(--bg-tab-active);border-color:var(--tab-border)}
+.stage{min-height:0;overflow:auto;display:grid;place-items:center;padding:var(--padding-xl);background:var(--bg-stage-1)}
+.previewWrap{background:#fff;border-radius:var(--radius-l);padding:var(--padding-m);box-shadow:var(--shadow-preview);max-width:100%}
+.previewWrap.darkMat{background:#0d1117}
+.previewWrap img{display:block;max-width:min(900px,100%);height:auto}
+.codeView{display:none;width:100%;height:100%;padding:0}
+.codeView textarea{height:100%;min-height:0;border-radius:0;border:0;background:var(--bg-code);color:var(--ink);font-size:12px}
+.status{display:flex;align-items:center;justify-content:space-between;padding:var(--padding-m) var(--padding-l);border-top:1px solid var(--line);font-size:12px;color:var(--muted);gap:var(--margin-m)}
+.pill{border:1px solid var(--line);border-radius:var(--radius-pill);padding:var(--padding-xs) var(--padding-m);background:var(--bg-input)}
+.warn{color:var(--warn)}
+.blocks{display:grid;gap:var(--margin-m)}
+.blockBtn{text-align:left;border-radius:var(--radius-l);background:var(--bg-block)}
+.blockBtn span{display:block;color:var(--muted);font-size:11px;margin-top:var(--margin-xs)}
+.embed pre{white-space:pre-wrap;word-break:break-all;background:var(--bg-code);border:1px solid var(--line);border-radius:var(--radius-m);padding:var(--padding-m);font-family:var(--mono);font-size:12px;color:var(--ink)}
+
+.kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-bottom-color:var(--line-kbd);background:var(--bg-block);border-radius:var(--radius-xs);padding:0 var(--padding-s);color:var(--ink)}
+
+.viewTabs{flex-wrap:wrap}
+.workspace{display:grid;place-items:stretch;padding:0;overflow:hidden;background:var(--bg-stage-1)}
+.editorPanel,.previewPanel,.codeView{min-width:0;min-height:0;width:100%;height:100%;display:none}
+.editorPanel{background:var(--bg-code);grid-template-rows:auto 1fr auto}
+.editorPanel textarea{height:100%;min-height:0;resize:none;border:0;border-radius:0;background:var(--bg-code);color:var(--ink);font-family:var(--mono);font-size:14px;line-height:1.55;padding:var(--padding-xl);outline:none}
+.workspaceHead,.workspaceFoot{border-bottom:1px solid var(--line);padding:var(--padding-m) var(--padding-l);background:var(--bg-workspace)}
+.workspaceHead{display:flex;justify-content:space-between;gap:var(--margin-m);align-items:center}
+.workspaceHead span,.workspaceFoot{font-size:12px;color:var(--muted)}
+.workspaceFoot{border-bottom:0;border-top:1px solid var(--line)}
+.previewPanel{place-items:center;overflow:auto;padding:var(--padding-xl)}
+.mode-editor .editorPanel{display:grid}
+.mode-preview .previewPanel{display:grid}
+.mode-svg .codeView{display:block}
+.mode-split-v{grid-template-columns:1fr 1fr}
+.mode-split-v .editorPanel{display:grid;border-right:1px solid var(--line)}
+.mode-split-v .previewPanel{display:grid}
+.mode-split-h{grid-template-rows:1fr 1fr}
+.mode-split-h .editorPanel{display:grid;border-bottom:1px solid var(--line)}
+.mode-split-h .previewPanel{display:grid}
+.mode-svg .codeView textarea{height:100%;min-height:0;border-radius:0;border:0;background:var(--bg-code);color:var(--ink);font-size:12px}
+.mode-svg{display:block}
+.mode-svg .codeView{height:100%}
+.toast{position:fixed;right:var(--margin-xl);bottom:var(--margin-xl);max-width:432px;background:var(--bg-toast);border:1px solid var(--toast-border);border-radius:var(--radius-l);padding:var(--padding-m) var(--padding-l);box-shadow:var(--shadow);font-size:13px;opacity:0;transform:translateY(var(--margin-m));pointer-events:none;transition:.18s}
+.toast.show{opacity:1;transform:translateY(0)}
+
+#tb-toolbar{display:flex;justify-content:center;align-items:center;width:100%;height:36px;gap:var(--margin-s);background:var(--bg-grad-top);border-bottom:1px solid var(--line-tb);padding:var(--padding-s) var(--padding-l);backdrop-filter:blur(6px)}
+.tb-sep{width:1px;height:29px;background:var(--line);margin:0 var(--margin-xs)}
+.tb-btn{padding: 0px; height:32px; min-width: 32px; background:var(--bg-toolbar-btn);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius-s);font-size:12px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:var(--margin-s);transition:all .15s ease;user-select:none}
+.tb-btn:hover{background:var(--bg-tab-active);border-color:var(--line-hover);box-shadow:var(--shadow-tb);transform:translateY(-1px);}
+.tb-btn:active{background:var(--bg-block);transform:translateY(0)}
+#tb-status{color:var(--muted);font-size:12px;margin-left:var(--margin-m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0.9}
+
+summary { font-weight:700;font-size:13px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; list-style: none; padding: var(--padding); position: relative; color: var(--text-body);}
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--stroke-focus); transition: width 0.3s ease; }
+summary::before { content: '▼'; order: 2; font-size: var(--font-xs); transition: transform 500ms ease; }
+details[open] summary::after { width: 100%; }
+details[open] summary::before { transform: rotate(900deg); }
+details::details-content { opacity: 0; block-size: 0; padding-top: var(--padding-sm); color: var(--text-muted);overflow: hidden; transition: content-visibility 1200ms, block-size 1000ms; transition-behavior: allow-discrete; transition-property: content-visibility, block-size, opacity;}
+details[open]::details-content { opacity: 1; block-size: auto; padding-top: var(--padding-sm); padding-right: var(--padding-md); color: var(--text);}
+details > :not(summary) { padding: 0;}
+details { interpolate-size: allow-keywords; padding-top:8px; }
+
+.group { background: var(--panel-dark); border: 1px solid var(--input-border); border-radius: var(--radius-md); padding: var(--padding-group); margin-bottom: var(--margin-lg); box-shadow: var(--shadow-sm); }
+.group h2 { margin: 0 0 var(--margin-md) 0; font-size: var(--font-sm); text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); font-weight: 600; border-bottom: 1px solid var(--input-border); padding-bottom: var(--padding-md); }
+.control { display: grid; grid-template-columns: 1fr 88px; padding: var(--padding-sm) var(--padding-md); gap: var(--margin-sm) var(--margin-md); align-items: center; margin-bottom: var(--margin-md); }
+.control label { font-size: var(--font-sm); color: var(--text); font-weight: 500; }
+.value { color: var(--accent); text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; font-size: var(--font-sm); }
+
+.svg-ico{width: 22px;height: 22px; opacity: 0.7; fill: currentColor; display:block;}
+</style>
+</head>
+<body>
+
+      <!-- Toolbar-->
+  <div id="tb-toolbar">
+    <button class="tb-btn" title="New" style="font-size: 16px; justify-content:center;" id="btnNew"><svg class="svg-ico"><use href="#new"></use></svg></button>
+    <button class="tb-btn" title="Import JSON" style="font-size: 16px; justify-content:center;" id="btnLoad"><svg class="svg-ico"><use href="#import"></use></svg></button>
+    <button class="tb-btn" title="Export JSON" style="font-size: 16px; justify-content:center;" id="btnSaveJson"><svg class="svg-ico"><use href="#export"></use></svg></button>
+    <div class="tb-sep"></div>
+    <button class="tb-btn blue" title="Copy Markdown" style="font-size: 16px; justify-content:center;" id="btnCopyMd"><svg class="svg-ico"><use href="#copy"></use></svg></button>
+    <button class="tb-btn primary" title="Download SVG" style="font-size: 16px; justify-content:center;" id="btnDownload"><svg class="svg-ico"><use href="#download"></use></svg></button>
+    <input id="fileInput" type="file" accept="application/json,.json" hidden>
+
+    <div class="tb-sep"></div>
+    <button class="tb-btn" title="Copy SVG" style="font-size: 12px;" id="btnCopySvg"><svg class="svg-ico"><use href="#copysvg"></use></svg></button>
+    <button class="tb-btn" title="Refresh" style="font-size: 12px;" id="btnRefresh"><svg class="svg-ico"><use href="#refresh"></use></svg></button>
+  </div>
+
+
+<div class="app">
+  <main>
+
+    <aside class="pane" id="paneLeft">
+      <div class="paneHead">
+        <b>Content</b>
+        <span class="small"><span class="kbd">Ctrl</span> + <span class="kbd">Enter</span> preview</span>
+        <button class="paneCollapse" id="toggleLeft" title="Collapse panel">
+          <svg class="svg-ico"><use href="#chevron-left"></use></svg>
+        </button>
+      </div>
+      <div class="scroll">
+
+        <details class="section"><summary>Document</summary><div class="body">
+          <div class="row"><div class="field"><label>Title override</label><input id="title" type="text" placeholder="optional"></div><div class="field"><label>Alt text</label><input id="alt" type="text" value="README SVG banner"></div></div>
+          <div class="small">The main README text editor lives in the center workspace. Use the view tabs above the workspace to switch between editor, preview, and split layouts.</div>
+        </div></details>
+
+        <details class="section"><summary>Canvas</summary><div class="body">
+          <div class="row3"><div class="field"><label>Width</label><input id="w" type="number" min="240" max="2400" value="1000"></div><div class="field"><label>Height</label><input id="h" type="number" min="120" max="9000" value="2120"></div><div class="field"><label>Padding</label><input id="pad" type="number" min="0" max="160" value="42"></div></div>
+          <div class="row"><div class="field"><label>Background</label><input id="bg" type="color" value="#0d1117"></div><div class="field"><label>Panel fill</label><input id="panel" type="color" value="#161b22"></div></div>
+          <div class="row"><div class="field"><label>Text</label><input id="fg" type="color" value="#c9d1d9"></div><div class="field"><label>Accent</label><input id="acc" type="color" value="#58a6ff"></div></div>
+          <label class="check"><input id="transparent" type="checkbox"> Transparent background</label>
+          <label class="check"><input id="githubSafe" type="checkbox" checked> GitHub-safe mode: no scripts, no external assets, avoid raw HTML dependency</label>
+        </div></details>
+
+        <details class="section"><summary>Typography</summary><div class="body">
+          <div class="row"><div class="field"><label>Font family</label><select id="font"><option value="system">System sans</option><option value="mono">Monospace</option><option value="serif">Serif</option></select></div><div class="field"><label>Base size</label><input id="fs" type="number" min="8" max="64" value="20"></div></div>
+          <div class="row"><div class="field"><label>Line height</label><input id="lh" type="number" min="1" max="2.4" step="0.05" value="1.35"></div><div class="field"><label>Corner radius</label><input id="radius" type="number" min="0" max="80" value="24"></div></div>
+        </div></details>
+
+        <details class="section"><summary>Quick blocks</summary><div class="body blocks">
+          <button class="blockBtn" data-block="hero">Hero card<span>Title, tagline, feature bullets.</span></button>
+          <button class="blockBtn" data-block="terminal">Terminal panel<span>Monospace install/use block.</span></button>
+          <button class="blockBtn" data-block="badges">Badge row<span>Status-like chips rendered inside SVG.</span></button>
+          <button class="blockBtn" data-block="split">Split feature grid<span>Two-column README promo card.</span></button>
+        </div></details>
+
+      </div>
+    </aside>
+
+    <section class="center">
+      <div class="toolbar">
+        <div class="tabs viewTabs">
+          <button class="tab active" id="tabEditor"><svg class="svg-ico"><use href="#editor"></use></svg></button>
+          <button class="tab" id="tabPreview"><svg class="svg-ico"><use href="#previewout"></use></svg></button>
+          <button class="tab" id="tabSplitV"><svg class="svg-ico"><use href="#splitview"></use></svg></button>
+          <button class="tab" id="tabSplitH"><svg class="svg-ico"><use href="#splitviewh"></use></svg></button>
+          <button class="tab" id="tabSvg"><svg class="svg-ico"><use href="#viewxml"></use></svg></button>
+        </div>
+      </div>
+      <div class="stage workspace mode-editor" id="stage">
+        <div class="editorPanel" id="editorPanel">
+          <div class="workspaceHead"><b>README text editor</b><span>Lightweight Markdown → styled SVG</span></div>
+          <textarea id="txt" spellcheck="false"></textarea>
+          <div class="workspaceFoot">Supported: headings, bullets, quotes, code fences, inline <code>**bold**</code>, <code>*italic*</code>, <code>`code`</code>, and links rendered as text.</div>
+        </div>
+        <div class="previewPanel" id="previewPanel"><div class="previewWrap darkMat" id="previewWrap"><img id="preview" alt="SVG preview"></div></div>
+        <div class="codeView" id="codeView"><textarea id="svgCode" spellcheck="false"></textarea></div>
+      </div>
+      <div class="status"><span id="stats">Ready.</span><span class="pill" id="fit">1000 × 420</span></div>
+    </section>
+
+    <aside class="pane right" id="paneRight">
+      <div class="paneHead">
+        <button class="paneCollapse" id="toggleRight" title="Collapse panel">
+          <svg class="svg-ico"><use href="#chevron-right"></use></svg>
+        </button>
+        <b>SVG options</b>
+        <span class="small">REDMEAT-focused</span>
+      </div>
+      <div class="scroll">
+
+        <details class="section"><summary>Layout</summary><div class="body">
+          <div class="field"><label>Template</label><select id="template"><option value="card">Card</option><option value="hero">Hero</option><option value="terminal">Terminal</option><option value="plain">Plain text</option><option value="split">Split columns</option></select></div>
+          <label class="check"><input id="showGrid" type="checkbox"> Decorative geometry grid</label>
+          <label class="check"><input id="showOrbs" type="checkbox" checked> Decorative gradient orbs</label>
+          <label class="check"><input id="showChips" type="checkbox" checked> Render badge/chip line</label>
+          <div class="row"><div class="field"><label>Geometry opacity</label><input id="geoOp" type="number" min="0" max="1" step="0.05" value="0.22"></div><div class="field"><label>Stroke width</label><input id="strokeW" type="number" min="0" max="8" step="0.25" value="1"></div></div>
+        </div></details>
+
+        <details class="section"><summary>Animation</summary><div class="body">
+          <label class="check"><input id="anim" type="checkbox" checked> Enable CSS animation</label>
+          <div class="field"><label>Animation type</label><select id="animType"><option value="float">Gentle float</option><option value="pulse">Accent pulse</option><option value="scan">Scanline</option><option value="typing">Typing reveal mask</option><option value="none">None</option></select></div>
+          <div class="row"><div class="field"><label>Duration seconds</label><input id="dur" type="number" min="1" max="60" value="8"></div><div class="field"><label>Delay seconds</label><input id="delay" type="number" min="0" max="30" value="0"></div></div>
+          <div class="small warn">GitHub usually renders CSS animation in SVG images, but behavior can vary after sanitization/proxying. Keep the design useful when static.</div>
+        </div></details>
+
+        <details class="section"><summary>Custom CSS / HTML</summary><div class="body">
+          <div class="field"><label>Custom CSS (embedded via foreignObject)</label><textarea id="customCSS" placeholder="Enter custom CSS rules here...&#10;Example:&#10;h1 { color: red; }"></textarea></div>
+          <div class="field"><label>Custom HTML content</label><textarea id="customHTML" placeholder="Enter custom HTML here...&#10;Example:&#10;<h1>HELLO WORLD!</h1>"></textarea></div>
+          <div class="small">Uses foreignObject to embed HTML+CSS. Not all renderers support this feature. GitHub READMEs may strip foreignObject content.</div>
+        </div></details>
+
+        <details class="section"><summary>README embed snippets</summary><div class="body embed">
+          <div class="field"><label>SVG filename/path</label><input id="path" type="text" value="assets/readme-card.svg"></div>
+          <button id="btnUpdateEmbed">Update snippets</button>
+          <label>Markdown</label><pre id="mdSnippet"></pre>
+          <label>HTML image</label><pre id="htmlSnippet"></pre>
+          <label>Light/dark picture swap</label><pre id="pictureSnippet"></pre>
+        </div></details>
+
+        <details class="section"><summary>Notes</summary><div class="body small">
+          <p>Use this to generate an SVG file, commit it to your repo, then reference it from <code>README.md</code> with Markdown image syntax or an HTML <code>&lt;img&gt;</code>.</p>
+          <p>Do not paste raw <code>&lt;svg&gt;</code> into a GitHub README. Keep fonts and images self-contained. This tool emits no scripts.</p>
+        </div></details>
+
+      </div>
+    </aside>
+
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+  
+  const $ = id => document.getElementById(id);
+  
+  const els = {};
+  ['txt','title','alt','w','h','pad','bg','panel','fg','acc','transparent','githubSafe','font','fs','lh','radius','template','showGrid','showOrbs','showChips','geoOp','strokeW','anim','animType','dur','delay','path','customCSS','customHTML','preview','previewWrap','svgCode','stats','fit','stage','editorPanel','previewPanel','codeView','mdSnippet','htmlSnippet','pictureSnippet','fileInput'].forEach(id=>els[id]=$(id));
+  
+  const sample2 = `# README SVG Forge\nCreate expressive GitHub README sections as SVG images.\n\n- Escapes normal Markdown styling limits\n- Self-contained vector output\n- CSS animation without scripts\n- Card, hero, terminal, and split layouts\n\n\`npm install your-package\``;
+ 
+
+const sample = `# %fg(#58a6ff)|bold:README SVG% %fg(#7ee787):Forge%
+## %dim:Turn plain text into GitHub banner art%
+
+[MIT] [no dependencies] [SVG safe] [CSS animated] [single file]
+
+> %italic|fg(#76e3ea):Stop fighting GitHub Markdown limits.% 
+%italic|dim:Start shipping visuals that land every time.%
+
+## %yellow:What Is This%
+%bold:README SVG Forge% renders %cyan:styled vector banners% directly from lightweight text.
+No build step. No image editor. No external fonts. %green|bold:One HTML file% — open and go.
+
+The SVG output is %underline:fully self-contained% — embed it in any GitHub README with a single image tag and it %bright|italic:just works%.
+
+## %orange:How It Works%
+- Write %cyan:Markdown structure% — headings, bullets, quotes, code fences
+- Add %pink|bold:Lipstick spans% for per-word color, weight, and style
+- Tune %yellow:canvas%, %yellow:palette%, %yellow:typography%, and %yellow:animation% in the side panels
+- Hit %green|bold:Download SVG% — commit it — done
+
+## %purple:Lipstick Inline Syntax%
+Lipstick spans sit %italic:inside% any line. Syntax is %fg(#ffa657)|bold:\`%heads:target%\`%
+
+%red|bold:ERROR% %orange|bold:WARN% %yellow:NOTE% %green|bold:OK% %cyan:INFO% %blue:DEBUG% %purple:TRACE% %pink:MARK% %dim:muted% %bright:loud%
+
+%bold:bold% — %italic:italic% — %underline:underline% — %strike:strike% — %dim:dim% — %bright|fg(#7ee787):bright%
+
+%fg(#ff6600)|bold:custom hex color% via \`fg()\` — %border(#bc8cff)|bold:outlined span% via \`border()\`
+
+%red|bold|underline:stack as many heads as you need% using the pipe character
+
+## %cyan:Canvas Controls%
+Width, height, padding — %dim:dial in any aspect ratio%.
+Toggle %yellow:transparent background% for overlay use.
+Switch %fg(#bc8cff):panel fill%, %fg(#58a6ff):accent%, %fg(#f0f6fc):text%, and %fg(#7ee787):background% live.
+
+## %green:Typography%
+Three font stacks: %bold:System Sans%, \`Monospace\`, *Serif*.
+Control %cyan:base size%, %cyan:line height%, and %cyan:corner radius% independently.
+
+### %dim:Heading levels h1 h2 h3 all render at distinct scales%
+
+## %orange:Templates%
+Five layouts built in — %bold:Card%, %bold:Hero%, %bold:Terminal%, %bold:Plain%, %bold:Split%.
+
+%dim:Terminal mode% adds stoplight dots. Hero adds a live accent label. Split draws a center divider.
+
+## %pink|bold:Animation%
+Four CSS animation modes baked into the SVG itself:
+- %cyan:Float% — orbs drift on an infinite alternate loop
+- %yellow:Pulse% — accent color breathes in and out
+- %fg(#76e3ea):Scan% — a scanline sweeps the full height
+- %green:Typing% — a clip-path reveal wipes the text block in
+
+%dim:GitHub proxies SVGs — animation survives in most renderers. Design stays readable when static.%
+
+## %blue:Decorative Geometry%
+Toggle %yellow:gradient orbs% for depth. Toggle %cyan:geometry grid% for structure.
+Tune %dim:opacity% and %dim:stroke weight% independently.
+
+## %red|bold:GitHub Embed%
+\`\`\`markdown
+[README SVG Forge](assets/readme-forge.svg)
+\`\`\`
+%dim:Or use the light/dark picture swap snippet% — generated automatically in the right panel.
+
+> %fg(#7ee787)|bold:Commit the SVG. Reference it. Ship it.%`;
+
+
+  const blocks = {
+    hero:`# Project Janus\nDiscrete-event simulation tools for fast modeling, statistics, and visual systems.\n\n- Single-file JavaScript modules\n- Deterministic random streams\n- Extensible node/entity architecture`,
+    terminal:`# Quick Start\n\`\`\`bash\nnpm install janus-sim\nimport { Model, CreateNode } from './janus.js'\nnode ./demo.js\n\`\`\`\n\nStatus: experimental / local-first / no dependencies`,
+    badges:`# Build Status\n[stable] [no dependencies] [MIT] [SVG README]\n\nA compact visual badge panel generated as a standalone SVG.`,
+    split:`# SimpleFlow\nFast SVG flowchart sketching for README diagrams.\n\n## Editor\n- Rectangle nodes\n- Anchor paths\n- Grid snapping\n\n## Export\n- Plain SVG\n- GitHub README image\n- Copyable snippets`
+  };
+  
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  
+  const clamp = (v,a,b)=>Math.max(a,Math.min(b,v));
+  
+  const get = () => ({
+    text:els.txt.value, title:els.title.value.trim(), alt:els.alt.value.trim(), w:+els.w.value||1000, h:+els.h.value||420, pad:+els.pad.value||42,
+    bg:els.bg.value, panel:els.panel.value, fg:els.fg.value, acc:els.acc.value, transparent:els.transparent.checked, githubSafe:els.githubSafe.checked,
+    font:els.font.value, fs:+els.fs.value||20, lh:+els.lh.value||1.35, radius:+els.radius.value||24, template:els.template.value,
+    showGrid:els.showGrid.checked, showOrbs:els.showOrbs.checked, showChips:els.showChips.checked, geoOp:+els.geoOp.value||0, strokeW:+els.strokeW.value||1,
+    anim:els.anim.checked, animType:els.animType.value, dur:+els.dur.value||8, delay:+els.delay.value||0, path:els.path.value.trim()||'assets/readme-card.svg',
+    customCSS:els.customCSS.value.trim(), customHTML:els.customHTML.value.trim()
+  });
+
+function parseInline(s){
+  s = esc(s);
+
+  // Lipstick spans: %head|head(arg):target%
+  const COLORS = {
+    red:'#ff7b72', orange:'#ffa657', yellow:'#f2cc60', green:'#7ee787',
+    cyan:'#76e3ea', blue:'#58a6ff', purple:'#bc8cff', pink:'#f778ba',
+    gray:'#8b949e', white:'#f0f6fc', black:'#010409'
+  };
+  s = s.replace(/%([^%:]+):([^%]*)%/g, (_, headStr, target) => {
+    const heads = headStr.split('|').map(h => h.trim());
+    let fill = null, fontWeight = null, fontStyle = null,
+        textDecoration = null, opacity = null, stroke = null, strokeWidth = null, paintOrder = null;
+
+    for (const head of heads) {
+      const fnMatch = head.match(/^([\w-]+)\(([^)]*)\)$/);
+      const name = fnMatch ? fnMatch[1] : head;
+      const arg  = fnMatch ? fnMatch[2] : null;
+
+      if (COLORS[name])          { fill = COLORS[name]; }
+      else if (name === 'bold')  { fontWeight = '700'; }
+      else if (name === 'italic'){ fontStyle = 'italic'; }
+      else if (name === 'underline') { textDecoration = 'underline'; }
+      else if (name === 'strike')    { textDecoration = 'line-through'; }
+      else if (name === 'dim')       { opacity = '0.45'; }
+      else if (name === 'bright')    { opacity = '1'; fontWeight = fontWeight || '600'; }
+      else if (name === 'fg' && arg) { fill = esc(arg); }
+      else if (name === 'border' && arg) {
+        stroke = esc(arg); strokeWidth = '0.6'; paintOrder = 'stroke fill';
+      }
+      // bg, fader, to, to-line, anchor, wrap, endwrap: silently ignored
+    }
+
+    let attrs = '';
+    if (fill)          attrs += ` fill="${fill}"`;
+    if (fontWeight)    attrs += ` font-weight="${fontWeight}"`;
+    if (fontStyle)     attrs += ` font-style="${fontStyle}"`;
+    if (textDecoration)attrs += ` text-decoration="${textDecoration}"`;
+    if (opacity)       attrs += ` opacity="${opacity}"`;
+    if (stroke)        attrs += ` stroke="${stroke}" stroke-width="${strokeWidth}" paint-order="${paintOrder}"`;
+
+    return `<tspan${attrs}>${target}</tspan>`;
+  });
+
+  s = s.replace(/`([^`]+)`/g, '<tspan class="code">$1</tspan>');
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<tspan font-weight="700">$1</tspan>');
+  s = s.replace(/\*([^*]+)\*/g, '<tspan font-style="italic">$1</tspan>');
+  s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1');
+  return s;
+}
+
+  function linesFromText(txt){
+    const raw = txt.replace(/\r/g,'').split('\n'); let inCode=false;
+    return raw.map(line=>{
+      if(line.trim().startsWith('```')){ inCode=!inCode; return {kind:'skip',text:''}; }
+      if(inCode) return {kind:'code',text:line};
+      if(/^###\s+/.test(line)) return {kind:'h3',text:line.replace(/^###\s+/,'')};
+      if(/^##\s+/.test(line)) return {kind:'h2',text:line.replace(/^##\s+/,'')};
+      if(/^#\s+/.test(line)) return {kind:'h1',text:line.replace(/^#\s+/,'')};
+      if(/^[-*]\s+/.test(line)) return {kind:'li',text:line.replace(/^[-*]\s+/,'')};
+      if(/^>\s+/.test(line)) return {kind:'quote',text:line.replace(/^>\s+/,'')};
+      if(/^\[[^\]]+\](\s+\[[^\]]+\])*$/.test(line.trim())) return {kind:'chips',text:line.trim()};
+      if(!line.trim()) return {kind:'blank',text:''};
+      return {kind:'p',text:line};
+    }).filter(x=>x.kind!=='skip');
+  }
+
+  function wrapLine(text, maxChars){
+    const words = String(text).split(/\s+/); const out=[]; let cur='';
+    words.forEach(w=>{ if((cur+' '+w).trim().length > maxChars && cur){out.push(cur); cur=w;} else cur=(cur+' '+w).trim(); });
+    if(cur) out.push(cur); return out.length?out:[''];
+  }
+
+  function textElements(cfg){
+    const lines=linesFromText(cfg.text), maxChars=Math.max(24,Math.floor((cfg.w-cfg.pad*2)/(cfg.fs*.56))); let y=cfg.pad+8; let out=''; let count=0;
+    const x=cfg.pad+24, bulletX=x+10, codePad=10;
+    for(const item of lines){
+      let size=cfg.fs, weight='400', cls='', dy=cfg.fs*cfg.lh, fill='var(--fg)';
+      if(item.kind==='blank'){ y+=dy*.55; continue; }
+      if(item.kind==='h1'){ size=cfg.fs*1.75; weight='800'; dy=size*1.25; fill='var(--accent)'; }
+      if(item.kind==='h2'){ size=cfg.fs*1.35; weight='750'; dy=size*1.3; }
+      if(item.kind==='h3'){ size=cfg.fs*1.13; weight='700'; dy=size*1.25; }
+      if(item.kind==='code'){ cls='mono'; fill='var(--fg)'; }
+      if(item.kind==='quote'){ fill='var(--muted)'; }
+      if(item.kind==='chips' && cfg.showChips){ out += chipRow(item.text, x, y, cfg); y += cfg.fs*2.0; continue; }
+      const wrapped=wrapLine(item.text, item.kind==='h1'?Math.floor(maxChars*.72):maxChars);
+      for(const line of wrapped){
+        if(y > cfg.h-cfg.pad*.6) break;
+        if(item.kind==='li') out += `<circle cx="${bulletX}" cy="${y-size*.33}" r="3.5" fill="var(--accent)" opacity=".95"/>`;
+        if(item.kind==='quote') out += `<rect x="${x-12}" y="${y-size}" width="4" height="${size*1.25}" rx="2" fill="var(--accent)" opacity=".8"/>`;
+        if(item.kind==='code') out += `<rect x="${x-8}" y="${y-size*.9}" width="${Math.min(cfg.w-cfg.pad*2, Math.max(120,line.length*cfg.fs*.62+codePad*2))}" height="${size*1.35}" rx="7" fill="#0b1118" stroke="var(--line)"/>`;
+        out += `<text x="${item.kind==='li'?x+28:x}" y="${y}" font-size="${size.toFixed(2)}" font-weight="${weight}" fill="${fill}" class="${cls}">${parseInline(line)}</text>`;
+        y += dy; count++;
+      }
+    }
+    return {svg:out,count};
+  }
+
+  function chipRow(text,x,y,cfg){
+    const chips=[...text.matchAll(/\[([^\]]+)\]/g)].map(m=>m[1]); let cx=x, out='';
+    chips.forEach((c,i)=>{ const ww=Math.max(54,c.length*cfg.fs*.54+24); out += `<g class="chip"><rect x="${cx}" y="${y-cfg.fs}" width="${ww}" height="${cfg.fs*1.6}" rx="${cfg.fs*.8}" fill="${i===0?'var(--accent)':'var(--panel)'}" stroke="var(--line)"/><text x="${cx+ww/2}" y="${y+cfg.fs*.08}" text-anchor="middle" font-size="${cfg.fs*.78}" font-weight="700" fill="${i===0?'#071018':'var(--fg)'}">${esc(c)}</text></g>`; cx+=ww+10; });
+    return out;
+  }
+
+  function geometry(cfg){
+    let out='';
+    if(cfg.showOrbs){ out += `<circle class="orb" cx="${cfg.w*.82}" cy="${cfg.h*.18}" r="${Math.min(cfg.w,cfg.h)*.33}" fill="url(#orbA)" opacity=".42"/><circle class="orb2" cx="${cfg.w*.15}" cy="${cfg.h*.82}" r="${Math.min(cfg.w,cfg.h)*.25}" fill="url(#orbB)" opacity=".27"/>`; }
+    if(cfg.showGrid){ const step=42; out += `<g opacity="${clamp(cfg.geoOp,0,1)}" stroke="var(--accent)" stroke-width="1">`; for(let x=0;x<cfg.w;x+=step) out+=`<path d="M${x} 0V${cfg.h}"/>`; for(let y=0;y<cfg.h;y+=step) out+=`<path d="M0 ${y}H${cfg.w}"/>`; out+='</g>'; }
+    out += `<path d="M${cfg.w-190} ${cfg.h-40}c80-40 120-120 170-170" fill="none" stroke="var(--accent)" stroke-width="${Math.max(1,cfg.strokeW*2)}" opacity=".22"/>`;
+    return out;
+  }
+
+  function css(cfg){
+    const family = cfg.font==='mono' ? 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' : cfg.font==='serif' ? 'Georgia, Times New Roman, serif' : '-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif';
+    const anim = cfg.anim && cfg.animType!=='none';
+    let key='';
+    if(anim){
+      if(cfg.animType==='float') key=`.orb{animation:floaty ${cfg.dur}s ease-in-out ${cfg.delay}s infinite alternate}.orb2{animation:floaty ${cfg.dur*1.2}s ease-in-out ${cfg.delay}s infinite alternate-reverse}@keyframes floaty{from{transform:translate(0,0)}to{transform:translate(-18px,14px)}}`;
+      if(cfg.animType==='pulse') key=`.accentPulse{animation:pulse ${cfg.dur}s ease-in-out ${cfg.delay}s infinite}@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}`;
+      if(cfg.animType==='scan') key=`.scan{display:block;animation:scan ${cfg.dur}s linear ${cfg.delay}s infinite}@keyframes scan{from{transform:translateY(-80px)}to{transform:translateY(${cfg.h+80}px)}}`;
+      if(cfg.animType==='typing') key=`.textBlock{clip-path:inset(0 100% 0 0);animation:reveal ${cfg.dur}s steps(42,end) ${cfg.delay}s infinite alternate}@keyframes reveal{to{clip-path:inset(0 0 0 0)}}`;
+    }
+    return `<style><![CDATA[:root{--bg:${cfg.bg};--panel:${cfg.panel};--fg:${cfg.fg};--accent:${cfg.acc};--muted:${shade(cfg.fg,.68)};--line:${shade(cfg.fg,.22)}}svg{font-family:${family}}.mono,.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.scan{display:none}.textBlock{text-rendering:geometricPrecision}.accentPulse{}${key}]]></style>`;
+  }
+
+  function shade(hex,amt){
+    const n=parseInt(hex.slice(1),16), r=n>>16,g=n>>8&255,b=n&255; return `rgb(${Math.round(r*amt)},${Math.round(g*amt)},${Math.round(b*amt)})`;
+  }
+
+  function renderSvg(){
+    const cfg=get();
+    const text=textElements(cfg);
+    let bg = cfg.transparent ? '' : `<rect width="100%" height="100%" fill="${cfg.bg}"/>`;
+    const rx=cfg.radius;
+    let panel='';
+    if(cfg.template!=='plain') panel=`<rect x="${cfg.pad*.45}" y="${cfg.pad*.45}" width="${cfg.w-cfg.pad*.9}" height="${cfg.h-cfg.pad*.9}" rx="${rx}" fill="var(--panel)" stroke="var(--line)" stroke-width="${cfg.strokeW}" opacity=".9"/>`;
+    if(cfg.template==='terminal') panel += `<circle cx="${cfg.pad+12}" cy="${cfg.pad+8}" r="6" fill="#ff7b72"/><circle cx="${cfg.pad+32}" cy="${cfg.pad+8}" r="6" fill="#f2cc60"/><circle cx="${cfg.pad+52}" cy="${cfg.pad+8}" r="6" fill="#7ee787"/>`;
+    if(cfg.template==='hero') panel += `<text x="${cfg.w-cfg.pad-20}" y="${cfg.pad+20}" text-anchor="end" font-size="13" fill="var(--accent)" class="accentPulse">README SVG</text>`;
+    if(cfg.template==='split') panel += `<path d="M${cfg.w/2} ${cfg.pad}V${cfg.h-cfg.pad}" stroke="var(--line)" stroke-width="1"/>`;
+    const scan = `<rect class="scan" x="0" y="0" width="${cfg.w}" height="70" fill="url(#scanGrad)" opacity=".18"/>`;
+
+    // foreignObject with custom CSS/HTML
+    let foreignObj = '';
+    if(cfg.customCSS || cfg.customHTML) {
+      foreignObj = `<foreignObject width="100%" height="100%">
+        <div xmlns="http://www.w3.org/1999/xhtml">
+          ${cfg.customCSS ? `<style>${cfg.customCSS}</style>` : ''}
+          ${cfg.customHTML || ''}
+        </div>
+      </foreignObject>`;
+    }
+
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${cfg.w}" height="${cfg.h}" viewBox="0 0 ${cfg.w} ${cfg.h}" role="img" aria-label="${esc(cfg.alt)}">
+        <title>${esc(cfg.alt)}</title>
+        <defs><linearGradient id="orbA" x1="0" x2="1"><stop stop-color="${cfg.acc}"/><stop offset="1" stop-color="${cfg.panel}" stop-opacity="0"/></linearGradient><radialGradient id="orbB"><stop stop-color="${cfg.acc}"/><stop offset="1" stop-color="${cfg.bg}" stop-opacity="0"/></radialGradient><linearGradient id="scanGrad" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+        ${css(cfg)}
+        ${bg}${geometry(cfg)}${panel}${scan}<g class="textBlock">${text.svg}</g>
+        ${foreignObj}
+        </svg>`;
+    els.svgCode.value=svg;
+    const blob = new Blob([svg],{type:'image/svg+xml'}); const url=URL.createObjectURL(blob); els.preview.src=url; setTimeout(()=>URL.revokeObjectURL(url),1000);
+    els.fit.textContent=`${cfg.w} × ${cfg.h}`; els.stats.textContent=`${svg.length.toLocaleString()} chars · ${text.count} rendered text lines · ${cfg.githubSafe?'script-free':'custom mode'}`;
+    updateEmbed(); return svg;
+  }
+
+  function updateEmbed(){ const cfg=get(), p=cfg.path, alt=cfg.alt||'SVG image'; els.mdSnippet.textContent=`![${alt}](${p})`; els.htmlSnippet.textContent=`<img src="${p}" alt="${alt}" width="${cfg.w}" />`; els.pictureSnippet.textContent=`<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="${p.replace(/\.svg$/,'-dark.svg')}" />\n  <source media="(prefers-color-scheme: light)" srcset="${p.replace(/\.svg$/,'-light.svg')}" />\n  <img src="${p}" alt="${alt}" width="${cfg.w}" />\n</picture>`; }
+  
+  function download(name, text, type){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); }
+  
+  async function copy(text){ try{ await navigator.clipboard.writeText(text); toast('Copied.'); }catch{ toast('Clipboard blocked by browser. Select and copy manually.'); } }
+  
+  function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._to); t._to=setTimeout(()=>t.classList.remove('show'),1800); }
+  
+  function state(){ const s={}; Object.keys(els).forEach(k=>{ const e=els[k]; if(!e||!('value'in e)) return; if(e.type==='checkbox')s[k]=e.checked; else s[k]=e.value; }); return s; }
+  
+  function loadState(s){ Object.entries(s).forEach(([k,v])=>{ const e=els[k]; if(!e)return; if(e.type==='checkbox')e.checked=!!v; else e.value=v; }); renderSvg(); }
+  
+  document.querySelectorAll('input,textarea,select').forEach(e=>e.addEventListener('input',()=>renderSvg()));
+  
+  $('btnRefresh').onclick=renderSvg; $('btnDownload').onclick=()=>download((get().path.split('/').pop()||'readme-card.svg'), els.svgCode.value,'image/svg+xml');
+  $('btnCopySvg').onclick=()=>copy(els.svgCode.value); $('btnCopyMd').onclick=()=>copy(els.mdSnippet.textContent); $('btnUpdateEmbed').onclick=updateEmbed;
+  $('btnSaveJson').onclick=()=>download('readme-svg-forge.json', JSON.stringify(state(),null,2),'application/json');
+  $('btnLoad').onclick=()=>els.fileInput.click(); els.fileInput.onchange=async e=>{ const f=e.target.files[0]; if(!f)return; loadState(JSON.parse(await f.text())); e.target.value=''; };
+  $('btnNew').onclick=()=>{ els.txt.value=sample; els.title.value=''; els.template.value='card'; renderSvg(); };
+  
+  function setView(mode){
+    ['tabEditor','tabPreview','tabSplitV','tabSplitH','tabSvg'].forEach(id=>$(id).classList.remove('active'));
+    const tab = {editor:'tabEditor', preview:'tabPreview', splitV:'tabSplitV', splitH:'tabSplitH', svg:'tabSvg'}[mode] || 'tabEditor';
+    $(tab).classList.add('active');
+    els.stage.className = 'stage workspace mode-' + (mode==='splitV'?'split-v':mode==='splitH'?'split-h':mode);
+    if(mode==='preview' || mode==='splitV' || mode==='splitH') renderSvg();
+  }
+
+  $('tabEditor').onclick=()=>setView('editor');
+  $('tabPreview').onclick=()=>setView('preview');
+  $('tabSplitV').onclick=()=>setView('splitV');
+  $('tabSplitH').onclick=()=>setView('splitH');
+  $('tabSvg').onclick=()=>setView('svg');
+  
+  document.querySelectorAll('.blockBtn').forEach(b=>b.onclick=()=>{ els.txt.value=blocks[b.dataset.block]; els.template.value=b.dataset.block==='badges'?'card':b.dataset.block; renderSvg(); });
+  document.addEventListener('keydown',e=>{ if(e.ctrlKey&&e.key==='Enter') renderSvg(); });
+
+  // Panel collapse/expand functionality
+  const paneLeft = $('paneLeft');
+  const paneRight = $('paneRight');
+  const mainEl = document.querySelector('main');
+  const toggleLeft = $('toggleLeft');
+  const toggleRight = $('toggleRight');
+
+  toggleLeft.onclick = () => {
+    paneLeft.classList.toggle('collapsed');
+    updateMainClass();
+    updateToggleTitle(toggleLeft, paneLeft);
+  };
+
+  toggleRight.onclick = () => {
+    paneRight.classList.toggle('collapsed');
+    updateMainClass();
+    updateToggleTitle(toggleRight, paneRight);
+  };
+
+  function updateMainClass() {
+    const leftCollapsed = paneLeft.classList.contains('collapsed');
+    const rightCollapsed = paneRight.classList.contains('collapsed');
+
+    mainEl.classList.remove('collapse-left', 'collapse-right', 'collapse-both');
+
+    if (leftCollapsed && rightCollapsed) {
+      mainEl.classList.add('collapse-both');
+    } else if (leftCollapsed) {
+      mainEl.classList.add('collapse-left');
+    } else if (rightCollapsed) {
+      mainEl.classList.add('collapse-right');
+    }
+  }
+
+  function updateToggleTitle(btn, pane) {
+    btn.title = pane.classList.contains('collapsed') ? 'Expand panel' : 'Collapse panel';
+  }
+
+  els.txt.value=sample;
+  renderSvg();
+</script>
+
+
+
+
+  
+    
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+
+  <symbol id="animation" viewBox="0 0 24 24"><path d="M5 4.85V19.15C4.71667 18.8667 4.45 18.5667 4.2 18.25C3.95 17.9333 3.71667 17.6083 3.5 17.275V6.725C3.71667 6.39167 3.95 6.06667 4.2 5.75C4.45 5.43333 4.71667 5.13333 5 4.85ZM9 2.45V21.55C8.65 21.4333 8.30833 21.3042 7.975 21.1625C7.64167 21.0208 7.31667 20.8583 7 20.675V3.325C7.31667 3.14167 7.64167 2.97917 7.975 2.8375C8.30833 2.69583 8.65 2.56667 9 2.45ZM16 21.175V2.825C17.7667 3.60833 19.2083 4.81667 20.325 6.45C21.4417 8.08333 22 9.93333 22 12C22 14.0667 21.4417 15.9167 20.325 17.55C19.2083 19.1833 17.7667 20.3917 16 21.175ZM12 22C11.8333 22 11.6667 21.9958 11.5 21.9875C11.3333 21.9792 11.1667 21.9667 11 21.95V2.05C11.1667 2.03333 11.3333 2.02083 11.5 2.0125C11.6667 2.00417 11.8333 2 12 2C12.3333 2 12.6667 2.01667 13 2.05C13.3333 2.08333 13.6667 2.13333 14 2.2V21.8C13.6667 21.8667 13.3333 21.9167 13 21.95C12.6667 21.9833 12.3333 22 12 22Z"/></symbol>
+  <symbol id="autosync" viewBox="0 0 24 24"><path d="M7.85 21.125C6.11667 20.325 4.70833 19.1167 3.625 17.5C2.54167 15.8833 2 14.0583 2 12.025C2 11.5917 2.02083 11.1667 2.0625 10.75C2.10417 10.3333 2.175 9.925 2.275 9.525L1.125 10.2L0.125 8.475L4.9 5.725L7.65 10.475L5.9 11.475L4.55 9.125C4.36667 9.575 4.22917 10.0417 4.1375 10.525C4.04583 11.0083 4 11.5083 4 12.025C4 13.6417 4.44167 15.1125 5.325 16.4375C6.20833 17.7625 7.38333 18.7417 8.85 19.375L7.85 21.125ZM15.5 9V7H18.225C17.4583 6.05 16.5333 5.3125 15.45 4.7875C14.3667 4.2625 13.2167 4 12 4C11.0833 4 10.2167 4.14167 9.4 4.425C8.58333 4.70833 7.83333 5.10833 7.15 5.625L6.15 3.875C6.98333 3.29167 7.89167 2.83333 8.875 2.5C9.85833 2.16667 10.9 2 12 2C13.3167 2 14.575 2.24583 15.775 2.7375C16.975 3.22917 18.05 3.94167 19 4.875V3.5H21V9H15.5ZM14.85 24L10.075 21.25L12.825 16.5L14.55 17.5L13.125 19.95C15.0917 19.6667 16.7292 18.775 18.0375 17.275C19.3458 15.775 20 14.0167 20 12C20 11.8167 19.9958 11.6458 19.9875 11.4875C19.9792 11.3292 19.9583 11.1667 19.925 11H21.95C21.9667 11.1667 21.9792 11.3292 21.9875 11.4875C21.9958 11.6458 22 11.8167 22 12C22 14.25 21.3292 16.2625 19.9875 18.0375C18.6458 19.8125 16.9 21.0083 14.75 21.625L15.85 22.275L14.85 24Z clip0_2323_25378"/></symbol>
+  <symbol id="borderstyle" viewBox="0 0 24 24"><path d="M7 21V19H9V21H7ZM11 21V19H13V21H11ZM15 21V19H17V21H15ZM19 21V19H21V21H19ZM19 17V15H21V17H19ZM19 13V11H21V13H19ZM19 9V7H21V9H19ZM3 21V3H21V5H5V21H3Z"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M16.7998 12.5547L10.7998 18.5547L7.2002 14.9541L8.59961 13.5547L10.7998 15.7539L15.4004 11.1543L16.7998 12.5547Z M20 8V20C20 20.55 19.8038 21.0204 19.4121 21.4121C19.0204 21.8038 18.55 22 18 22H6C5.45 22 4.97956 21.8038 4.58789 21.4121C4.19622 21.0204 4 20.55 4 20V4C4 3.45 4.19622 2.97956 4.58789 2.58789C4.97956 2.19622 5.45 2 6 2H14L20 8ZM6 20H18V9H13V4H6V20Z"/></symbol>
+  <symbol id="colorbucket" viewBox="0 0 24 24"><path d="M8.65 20.5L2.5 14.35C2.33333 14.1833 2.20833 14 2.125 13.8C2.04167 13.6 2 13.3917 2 13.175C2 12.9583 2.04167 12.75 2.125 12.55C2.20833 12.35 2.33333 12.1667 2.5 12L8.25 6.275L5.6 3.625L7.15 2L17.15 12C17.3167 12.1667 17.4375 12.35 17.5125 12.55C17.5875 12.75 17.625 12.9583 17.625 13.175C17.625 13.3917 17.5875 13.6 17.5125 13.8C17.4375 14 17.3167 14.1833 17.15 14.35L11 20.5C10.8333 20.6667 10.65 20.7917 10.45 20.875C10.25 20.9583 10.0417 21 9.825 21C9.60833 21 9.4 20.9583 9.2 20.875C9 20.7917 8.81667 20.6667 8.65 20.5ZM9.825 7.85L4.475 13.2H15.175L9.825 7.85ZM19.8 21C19.2 21 18.6917 20.7875 18.275 20.3625C17.8583 19.9375 17.65 19.4167 17.65 18.8C17.65 18.35 17.7625 17.925 17.9875 17.525C18.2125 17.125 18.4667 16.7333 18.75 16.35L19.8 15L20.9 16.35C21.1667 16.7333 21.4167 17.125 21.65 17.525C21.8833 17.925 22 18.35 22 18.8C22 19.4167 21.7833 19.9375 21.35 20.3625C20.9167 20.7875 20.4 21 19.8 21Z"/></symbol>
+  <symbol id="colorgrab" viewBox="0 0 24 24"><path d="M3 21V16.25L11.95 7.30002L10.5 5.90002L11.95 4.50002L13.85 6.40002L16.95 3.30002C17.0333 3.21669 17.1375 3.15002 17.2625 3.10002C17.3875 3.05002 17.5167 3.02502 17.65 3.02502C17.7833 3.02502 17.9083 3.05002 18.025 3.10002C18.1417 3.15002 18.25 3.21669 18.35 3.30002L20.7 5.65002C20.7833 5.75002 20.85 5.85836 20.9 5.97502C20.95 6.09169 20.975 6.21669 20.975 6.35002C20.975 6.48336 20.95 6.61252 20.9 6.73752C20.85 6.86252 20.7833 6.96669 20.7 7.05002L17.625 10.125L19.525 12.075L18.1 13.5L16.7 12.05L7.75 21H3ZM5 19H6.95L15.25 10.65L13.35 8.75002L5 17.05V19ZM16.175 8.75002L18.575 6.35002L17.65 5.42502L15.25 7.82502L16.175 8.75002Z"/></symbol>
+  <symbol id="colors" viewBox="0 0 24 24"><path d="M12 22C10.6333 22 9.34167 21.7375 8.125 21.2125C6.90833 20.6875 5.84583 19.9708 4.9375 19.0625C4.02917 18.1542 3.3125 17.0917 2.7875 15.875C2.2625 14.6583 2 13.3667 2 12C2 10.6167 2.27083 9.31667 2.8125 8.1C3.35417 6.88333 4.0875 5.825 5.0125 4.925C5.9375 4.025 7.01667 3.3125 8.25 2.7875C9.48333 2.2625 10.8 2 12.2 2C13.5333 2 14.7917 2.22917 15.975 2.6875C17.1583 3.14583 18.1958 3.77917 19.0875 4.5875C19.9792 5.39583 20.6875 6.35417 21.2125 7.4625C21.7375 8.57083 22 9.76667 22 11.05C22 12.9667 21.4167 14.4375 20.25 15.4625C19.0833 16.4875 17.6667 17 16 17H14.15C14 17 13.8958 17.0417 13.8375 17.125C13.7792 17.2083 13.75 17.3 13.75 17.4C13.75 17.6 13.875 17.8875 14.125 18.2625C14.375 18.6375 14.5 19.0667 14.5 19.55C14.5 20.3833 14.2708 21 13.8125 21.4C13.3542 21.8 12.75 22 12 22ZM7.575 12.575C7.85833 12.2917 8 11.9333 8 11.5C8 11.0667 7.85833 10.7083 7.575 10.425C7.29167 10.1417 6.93333 10 6.5 10C6.06667 10 5.70833 10.1417 5.425 10.425C5.14167 10.7083 5 11.0667 5 11.5C5 11.9333 5.14167 12.2917 5.425 12.575C5.70833 12.8583 6.06667 13 6.5 13C6.93333 13 7.29167 12.8583 7.575 12.575ZM10.575 8.575C10.8583 8.29167 11 7.93333 11 7.5C11 7.06667 10.8583 6.70833 10.575 6.425C10.2917 6.14167 9.93333 6 9.5 6C9.06667 6 8.70833 6.14167 8.425 6.425C8.14167 6.70833 8 7.06667 8 7.5C8 7.93333 8.14167 8.29167 8.425 8.575C8.70833 8.85833 9.06667 9 9.5 9C9.93333 9 10.2917 8.85833 10.575 8.575ZM15.575 8.575C15.8583 8.29167 16 7.93333 16 7.5C16 7.06667 15.8583 6.70833 15.575 6.425C15.2917 6.14167 14.9333 6 14.5 6C14.0667 6 13.7083 6.14167 13.425 6.425C13.1417 6.70833 13 7.06667 13 7.5C13 7.93333 13.1417 8.29167 13.425 8.575C13.7083 8.85833 14.0667 9 14.5 9C14.9333 9 15.2917 8.85833 15.575 8.575ZM18.575 12.575C18.8583 12.2917 19 11.9333 19 11.5C19 11.0667 18.8583 10.7083 18.575 10.425C18.2917 10.1417 17.9333 10 17.5 10C17.0667 10 16.7083 10.1417 16.425 10.425C16.1417 10.7083 16 11.0667 16 11.5C16 11.9333 16.1417 12.2917 16.425 12.575C16.7083 12.8583 17.0667 13 17.5 13C17.9333 13 18.2917 12.8583 18.575 12.575ZM12 20C12.15 20 12.2708 19.9583 12.3625 19.875C12.4542 19.7917 12.5 19.6833 12.5 19.55C12.5 19.3167 12.375 19.0417 12.125 18.725C11.875 18.4083 11.75 17.9333 11.75 17.3C11.75 16.6 11.9917 16.0417 12.475 15.625C12.9583 15.2083 13.55 15 14.25 15H16C17.1 15 18.0417 14.6792 18.825 14.0375C19.6083 13.3958 20 12.4 20 11.05C20 9.03333 19.2292 7.35417 17.6875 6.0125C16.1458 4.67083 14.3167 4 12.2 4C9.93333 4 8 4.775 6.4 6.325C4.8 7.875 4 9.76667 4 12C4 14.2167 4.77917 16.1042 6.3375 17.6625C7.89583 19.2208 9.78333 20 12 20Z"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><path d="M9 18C8.45 18 7.97917 17.8042 7.5875 17.4125C7.19583 17.0208 7 16.55 7 16V4C7 3.45 7.19583 2.97917 7.5875 2.5875C7.97917 2.19583 8.45 2 9 2H18C18.55 2 19.0208 2.19583 19.4125 2.5875C19.8042 2.97917 20 3.45 20 4V16C20 16.55 19.8042 17.0208 19.4125 17.4125C19.0208 17.8042 18.55 18 18 18H9ZM9 16H18V4H9V16ZM5 22C4.45 22 3.97917 21.8042 3.5875 21.4125C3.19583 21.0208 3 20.55 3 20V6H5V20H16V22H5Z"/></symbol>
+  <symbol id="cut" viewBox="0 0 24 24"><path d="M19 21L12 14L9.65 16.35C9.78333 16.6 9.875 16.8667 9.925 17.15C9.975 17.4333 10 17.7167 10 18C10 19.1 9.60833 20.0417 8.825 20.825C8.04167 21.6083 7.1 22 6 22C4.9 22 3.95833 21.6083 3.175 20.825C2.39167 20.0417 2 19.1 2 18C2 16.9 2.39167 15.9583 3.175 15.175C3.95833 14.3917 4.9 14 6 14C6.28333 14 6.56667 14.025 6.85 14.075C7.13333 14.125 7.4 14.2167 7.65 14.35L10 12L7.65 9.65C7.4 9.78333 7.13333 9.875 6.85 9.925C6.56667 9.975 6.28333 10 6 10C4.9 10 3.95833 9.60833 3.175 8.825C2.39167 8.04167 2 7.1 2 6C2 4.9 2.39167 3.95833 3.175 3.175C3.95833 2.39167 4.9 2 6 2C7.1 2 8.04167 2.39167 8.825 3.175C9.60833 3.95833 10 4.9 10 6C10 6.28333 9.975 6.56667 9.925 6.85C9.875 7.13333 9.78333 7.4 9.65 7.65L22 20V21H19ZM15 11L13 9L19 3H22V4L15 11ZM7.4125 7.4125C7.80417 7.02083 8 6.55 8 6C8 5.45 7.80417 4.97917 7.4125 4.5875C7.02083 4.19583 6.55 4 6 4C5.45 4 4.97917 4.19583 4.5875 4.5875C4.19583 4.97917 4 5.45 4 6C4 6.55 4.19583 7.02083 4.5875 7.4125C4.97917 7.80417 5.45 8 6 8C6.55 8 7.02083 7.80417 7.4125 7.4125ZM12.35 12.35C12.45 12.25 12.5 12.1333 12.5 12C12.5 11.8667 12.45 11.75 12.35 11.65C12.25 11.55 12.1333 11.5 12 11.5C11.8667 11.5 11.75 11.55 11.65 11.65C11.55 11.75 11.5 11.8667 11.5 12C11.5 12.1333 11.55 12.25 11.65 12.35C11.75 12.45 11.8667 12.5 12 12.5C12.1333 12.5 12.25 12.45 12.35 12.35ZM7.4125 19.4125C7.80417 19.0208 8 18.55 8 18C8 17.45 7.80417 16.9792 7.4125 16.5875C7.02083 16.1958 6.55 16 6 16C5.45 16 4.97917 16.1958 4.5875 16.5875C4.19583 16.9792 4 17.45 4 18C4 18.55 4.19583 19.0208 4.5875 19.4125C4.97917 19.8042 5.45 20 6 20C6.55 20 7.02083 19.8042 7.4125 19.4125Z"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 16L7 11L8.4 9.55L11 12.15V4H13V12.15L15.6 9.55L17 11L12 16ZM6 20C5.45 20 4.97917 19.8042 4.5875 19.4125C4.19583 19.0208 4 18.55 4 18V15H6V18H18V15H20V18C20 18.55 19.8042 19.0208 19.4125 19.4125C19.0208 19.8042 18.55 20 18 20H6Z"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path d="M5 19H6.425L16.2 9.225L14.775 7.8L5 17.575V19ZM3 21V16.75L16.2 3.575C16.4 3.39167 16.6208 3.25 16.8625 3.15C17.1042 3.05 17.3583 3 17.625 3C17.8917 3 18.15 3.05 18.4 3.15C18.65 3.25 18.8667 3.4 19.05 3.6L20.425 5C20.625 5.18333 20.7708 5.4 20.8625 5.65C20.9542 5.9 21 6.15 21 6.4C21 6.66667 20.9542 6.92083 20.8625 7.1625C20.7708 7.40417 20.625 7.625 20.425 7.825L7.25 21H3ZM15.475 8.525L14.775 7.8L16.2 9.225L15.475 8.525Z"/></symbol>
+  <symbol id="editor" viewBox="0 0 24 24"><path d="M4 22.0125C3.45 22.0125 2.97917 21.8167 2.5875 21.425C2.19583 21.0333 2 20.5625 2 20.0125V6.01249C2 5.46249 2.19583 4.99165 2.5875 4.59999C2.97917 4.20832 3.45 4.01249 4 4.01249H12.925L10.925 6.01249H4V20.0125H18V13.0625L20 11.0625V20.0125C20 20.5625 19.8042 21.0333 19.4125 21.425C19.0208 21.8167 18.55 22.0125 18 22.0125H4ZM8 16.0125V11.7625L17.175 2.58749C17.375 2.38749 17.6 2.23749 17.85 2.13749C18.1 2.03749 18.35 1.98749 18.6 1.98749C18.8667 1.98749 19.1208 2.03749 19.3625 2.13749C19.6042 2.23749 19.825 2.38749 20.025 2.58749L21.425 4.01249C21.6083 4.21249 21.75 4.43332 21.85 4.67499C21.95 4.91665 22 5.16249 22 5.41249C22 5.66249 21.9542 5.90832 21.8625 6.14999C21.7708 6.39165 21.625 6.61249 21.425 6.81249L12.25 16.0125H8ZM10 14.0125H11.4L17.2 8.21249L16.5 7.51249L15.775 6.81249L10 12.5875V14.0125Z"/></symbol>
+  <symbol id="export" viewBox="0 0 24 24"><path d="M13 14.6943L14.5752 13.1191L16 14.5186L12 18.5186L8 14.5186L9.40039 13.0938L11 14.6943V10.5186H13V14.6943Z M20 8V20C20 20.55 19.8038 21.0204 19.4121 21.4121C19.0204 21.8038 18.55 22 18 22H6C5.45 22 4.97956 21.8038 4.58789 21.4121C4.19622 21.0204 4 20.55 4 20V4C4 3.45 4.19622 2.97956 4.58789 2.58789C4.97956 2.19622 5.45 2 6 2H14L20 8ZM6 20H18V9H13V4H6V20Z"/></symbol>
+  <symbol id="font" viewBox="0 0 24 24"><path d="M6.4 18H8.5L9.6 14.95H14.4L15.5 18H17.6L13.05 6H10.95L6.4 18ZM10.2 13.2L11.95 8.25H12.05L13.8 13.2H10.2ZM4 22C3.45 22 2.97917 21.8042 2.5875 21.4125C2.19583 21.0208 2 20.55 2 20V4C2 3.45 2.19583 2.97917 2.5875 2.5875C2.97917 2.19583 3.45 2 4 2H20C20.55 2 21.0208 2.19583 21.4125 2.5875C21.8042 2.97917 22 3.45 22 4V20C22 20.55 21.8042 21.0208 21.4125 21.4125C21.0208 21.8042 20.55 22 20 22H4ZM4 20H20V4H4V20Z"/></symbol>
+  <symbol id="fontface" viewBox="0 0 24 24"><path d="M14 20V7H9V4H22V7H17V20H14ZM5 20V12H2V9H11V12H8V20H5Z"/></symbol>
+  <symbol id="copysvg" viewBox="0 0 24 24"><path d="M19 19H8C7.45 19 6.97917 18.8042 6.5875 18.4125C6.19583 18.0208 6 17.55 6 17V3C6 2.45 6.19583 1.97917 6.5875 1.5875C6.97917 1.19583 7.45 1 8 1H15L21 7V17C21 17.55 20.8042 18.0208 20.4125 18.4125C20.0208 18.8042 19.55 19 19 19ZM14 8V3H8V17H19V8H14ZM4 23C3.45 23 2.97917 22.8042 2.5875 22.4125C2.19583 22.0208 2 21.55 2 21V7H4V21H15V23H4Z"/></symbol>
+  <symbol id="gradient" viewBox="0 0 24 24"><path d="M11 13V11H13V13H11ZM9 15V13H11V15H9ZM13 15V13H15V15H13ZM15 13V11H17V13H15ZM7 13V11H9V13H7ZM5 21C4.45 21 3.97917 20.8042 3.5875 20.4125C3.19583 20.0208 3 19.55 3 19V5C3 4.45 3.19583 3.97917 3.5875 3.5875C3.97917 3.19583 4.45 3 5 3H19C19.55 3 20.0208 3.19583 20.4125 3.5875C20.8042 3.97917 21 4.45 21 5V19C21 19.55 20.8042 20.0208 20.4125 20.4125C20.0208 20.8042 19.55 21 19 21H5ZM7 19H9V17H7V19ZM11 19H13V17H11V19ZM5 17H7V15H9V17H11V15H13V17H15V15H17V17H19V15H17V13H19V5H5V13H7V15H5V17ZM15 17V19H17V17H15Z"/></symbol>
+  <symbol id="hidden" viewBox="0 0 24 24"><path d="M16.1 13.3L14.65 11.85C14.8 11.0667 14.575 10.3333 13.975 9.64999C13.375 8.96665 12.6 8.69999 11.65 8.84999L10.2 7.39999C10.4833 7.26665 10.7708 7.16665 11.0625 7.09999C11.3542 7.03332 11.6667 6.99999 12 6.99999C13.25 6.99999 14.3125 7.43749 15.1875 8.31249C16.0625 9.18749 16.5 10.25 16.5 11.5C16.5 11.8333 16.4667 12.1458 16.4 12.4375C16.3333 12.7292 16.2333 13.0167 16.1 13.3ZM19.3 16.45L17.85 15.05C18.4833 14.5667 19.0458 14.0375 19.5375 13.4625C20.0292 12.8875 20.45 12.2333 20.8 11.5C19.9667 9.81666 18.7708 8.47915 17.2125 7.48749C15.6542 6.49582 13.9167 5.99999 12 5.99999C11.5167 5.99999 11.0417 6.03332 10.575 6.09999C10.1083 6.16665 9.65 6.26665 9.2 6.39999L7.65 4.84999C8.33333 4.56665 9.03333 4.35415 9.75 4.21249C10.4667 4.07082 11.2167 3.99999 12 3.99999C14.5167 3.99999 16.7583 4.69582 18.725 6.08749C20.6917 7.47915 22.1167 9.28332 23 11.5C22.6167 12.4833 22.1125 13.3958 21.4875 14.2375C20.8625 15.0792 20.1333 15.8167 19.3 16.45ZM19.8 22.6L15.6 18.45C15.0167 18.6333 14.4292 18.7708 13.8375 18.8625C13.2458 18.9542 12.6333 19 12 19C9.48333 19 7.24167 18.3042 5.275 16.9125C3.30833 15.5208 1.88333 13.7167 1 11.5C1.35 10.6167 1.79167 9.79582 2.325 9.03749C2.85833 8.27915 3.46667 7.59999 4.15 6.99999L1.4 4.19999L2.8 2.79999L21.2 21.2L19.8 22.6ZM5.55 8.39999C5.06667 8.83332 4.625 9.30832 4.225 9.82499C3.825 10.3417 3.48333 10.9 3.2 11.5C4.03333 13.1833 5.22917 14.5208 6.7875 15.5125C8.34583 16.5042 10.0833 17 12 17C12.3333 17 12.6583 16.9792 12.975 16.9375C13.2917 16.8958 13.6167 16.85 13.95 16.8L13.05 15.85C12.8667 15.9 12.6917 15.9375 12.525 15.9625C12.3583 15.9875 12.1833 16 12 16C10.75 16 9.6875 15.5625 8.8125 14.6875C7.9375 13.8125 7.5 12.75 7.5 11.5C7.5 11.3167 7.5125 11.1417 7.5375 10.975C7.5625 10.8083 7.6 10.6333 7.65 10.45L5.55 8.39999Z"/></symbol>
+  <symbol id="import" viewBox="0 0 24 24"><path d="M11 18.5382H13V14.3632L14.6 15.9632L16 14.5382L12 10.5382L8 14.5382L9.425 15.9382L11 14.3632V18.5382ZM6 22C5.45 22 4.97917 21.8042 4.5875 21.4125C4.19583 21.0208 4 20.55 4 20V4C4 3.45 4.19583 2.97917 4.5875 2.5875C4.97917 2.19583 5.45 2 6 2H14L20 8V20C20 20.55 19.8042 21.0208 19.4125 21.4125C19.0208 21.8042 18.55 22 18 22H6ZM13 9V4H6V20H18V9H13Z"/></symbol>
+  <symbol id="invertcolors" viewBox="0 0 24 24"><path d="M12 21C9.78333 21 7.89583 20.2292 6.3375 18.6875C4.77917 17.1458 4 15.2833 4 13.1C4 12 4.20833 10.9833 4.625 10.05C5.04167 9.11667 5.61667 8.28333 6.35 7.55L12 2L17.65 7.55C18.3833 8.28333 18.9583 9.11667 19.375 10.05C19.7917 10.9833 20 12 20 13.1C20 15.2833 19.2208 17.1458 17.6625 18.6875C16.1042 20.2292 14.2167 21 12 21ZM12 19V4.8L7.75 9C7.16667 9.55 6.72917 10.1708 6.4375 10.8625C6.14583 11.5542 6 12.3 6 13.1C6 14.7167 6.58333 16.1042 7.75 17.2625C8.91667 18.4208 10.3333 19 12 19Z"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><path d="M6 22C5.45 22 4.97917 21.8042 4.5875 21.4125C4.19583 21.0208 4 20.55 4 20V10C4 9.45 4.19583 8.97917 4.5875 8.5875C4.97917 8.19583 5.45 8 6 8H7V6C7 4.61667 7.4875 3.4375 8.4625 2.4625C9.4375 1.4875 10.6167 1 12 1C13.3833 1 14.5625 1.4875 15.5375 2.4625C16.5125 3.4375 17 4.61667 17 6V8H18C18.55 8 19.0208 8.19583 19.4125 8.5875C19.8042 8.97917 20 9.45 20 10V20C20 20.55 19.8042 21.0208 19.4125 21.4125C19.0208 21.8042 18.55 22 18 22H6ZM6 20H18V10H6V20ZM13.4125 16.4125C13.8042 16.0208 14 15.55 14 15C14 14.45 13.8042 13.9792 13.4125 13.5875C13.0208 13.1958 12.55 13 12 13C11.45 13 10.9792 13.1958 10.5875 13.5875C10.1958 13.9792 10 14.45 10 15C10 15.55 10.1958 16.0208 10.5875 16.4125C10.9792 16.8042 11.45 17 12 17C12.55 17 13.0208 16.8042 13.4125 16.4125ZM9 8H15V6C15 5.16667 14.7083 4.45833 14.125 3.875C13.5417 3.29167 12.8333 3 12 3C11.1667 3 10.4583 3.29167 9.875 3.875C9.29167 4.45833 9 5.16667 9 6V8Z"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 18V16H21V18H3ZM3 13V11H21V13H3ZM3 8V6H21V8H3Z"/></symbol>
+  <symbol id="moreh" viewBox="0 0 24 24"><path d="M6 14C5.45 14 4.97917 13.8042 4.5875 13.4125C4.19583 13.0208 4 12.55 4 12C4 11.45 4.19583 10.9792 4.5875 10.5875C4.97917 10.1958 5.45 10 6 10C6.55 10 7.02083 10.1958 7.4125 10.5875C7.80417 10.9792 8 11.45 8 12C8 12.55 7.80417 13.0208 7.4125 13.4125C7.02083 13.8042 6.55 14 6 14ZM12 14C11.45 14 10.9792 13.8042 10.5875 13.4125C10.1958 13.0208 10 12.55 10 12C10 11.45 10.1958 10.9792 10.5875 10.5875C10.9792 10.1958 11.45 10 12 10C12.55 10 13.0208 10.1958 13.4125 10.5875C13.8042 10.9792 14 11.45 14 12C14 12.55 13.8042 13.0208 13.4125 13.4125C13.0208 13.8042 12.55 14 12 14ZM18 14C17.45 14 16.9792 13.8042 16.5875 13.4125C16.1958 13.0208 16 12.55 16 12C16 11.45 16.1958 10.9792 16.5875 10.5875C16.9792 10.1958 17.45 10 18 10C18.55 10 19.0208 10.1958 19.4125 10.5875C19.8042 10.9792 20 11.45 20 12C20 12.55 19.8042 13.0208 19.4125 13.4125C19.0208 13.8042 18.55 14 18 14Z"/></symbol>
+  <symbol id="morev" viewBox="0 0 24 24"><path d="M12 20C11.45 20 10.9792 19.8042 10.5875 19.4125C10.1958 19.0208 10 18.55 10 18C10 17.45 10.1958 16.9792 10.5875 16.5875C10.9792 16.1958 11.45 16 12 16C12.55 16 13.0208 16.1958 13.4125 16.5875C13.8042 16.9792 14 17.45 14 18C14 18.55 13.8042 19.0208 13.4125 19.4125C13.0208 19.8042 12.55 20 12 20ZM12 14C11.45 14 10.9792 13.8042 10.5875 13.4125C10.1958 13.0208 10 12.55 10 12C10 11.45 10.1958 10.9792 10.5875 10.5875C10.9792 10.1958 11.45 10 12 10C12.55 10 13.0208 10.1958 13.4125 10.5875C13.8042 10.9792 14 11.45 14 12C14 12.55 13.8042 13.0208 13.4125 13.4125C13.0208 13.8042 12.55 14 12 14ZM12 8C11.45 8 10.9792 7.80417 10.5875 7.4125C10.1958 7.02083 10 6.55 10 6C10 5.45 10.1958 4.97917 10.5875 4.5875C10.9792 4.19583 11.45 4 12 4C12.55 4 13.0208 4.19583 13.4125 4.5875C13.8042 4.97917 14 5.45 14 6C14 6.55 13.8042 7.02083 13.4125 7.4125C13.0208 7.80417 12.55 8 12 8Z"/></symbol>
+  <symbol id="new" viewBox="0 0 24 24"><path d="M12.9902 13.0898H16.667V15.0693H12.9902V18.7471H11.0098V15.0693H7.33301V13.0898H11.0098V9.41309H12.9902V13.0898Z M20 8V20C20 20.55 19.8038 21.0204 19.4121 21.4121C19.0204 21.8038 18.55 22 18 22H6C5.45 22 4.97956 21.8038 4.58789 21.4121C4.19622 21.0204 4 20.55 4 20V4C4 3.45 4.19622 2.97956 4.58789 2.58789C4.97956 2.19622 5.45 2 6 2H14L20 8ZM6 20H18V9H13V4H6V20Z"/></symbol>
+  <symbol id="opacity" viewBox="0 0 24 24"><path d="M6.3375 18.7C4.77917 17.1667 4 15.3 4 13.1C4 12.0167 4.20833 11.0042 4.625 10.0625C5.04167 9.12083 5.61667 8.28333 6.35 7.55L12 2L17.65 7.55C18.3833 8.28333 18.9583 9.12083 19.375 10.0625C19.7917 11.0042 20 12.0167 20 13.1C20 15.3 19.2208 17.1667 17.6625 18.7C16.1042 20.2333 14.2167 21 12 21C9.78333 21 7.89583 20.2333 6.3375 18.7ZM6.05 14H17.9C18.1 12.8 17.9875 11.775 17.5625 10.925C17.1375 10.075 16.7 9.43333 16.25 9L12 4.8L7.75 9C7.3 9.43333 6.85833 10.075 6.425 10.925C5.99167 11.775 5.86667 12.8 6.05 14Z"/></symbol>
+  <symbol id="previewout" viewBox="0 0 24 24"><path d="M4.57214 3.3342C3.91547 3.3342 3.2857 3.59505 2.82138 4.05939C2.35705 4.52372 2.09619 5.15348 2.09619 5.81014V18.1899V20.6658H4.57214H19.4278C20.0844 20.6658 20.7142 20.4049 21.1786 19.9406C21.6428 19.4762 21.9037 18.8465 21.9037 18.1899V5.81014C21.9037 5.15348 21.6428 4.52372 21.1786 4.05939C20.7142 3.59505 20.0844 3.3342 19.4278 3.3342H4.57214ZM19.4278 4.57217C19.7562 4.57217 20.071 4.7026 20.3032 4.93476C20.5354 5.16692 20.6658 5.48181 20.6658 5.81014V13.857L15.99 11.4466C15.8739 11.3885 15.7424 11.3683 15.6142 11.389C15.486 11.4096 15.3676 11.4701 15.2756 11.5618L10.6828 16.1546L7.38976 13.9609C7.27086 13.8818 7.12825 13.8462 6.98611 13.8601C6.84395 13.8741 6.71102 13.9368 6.60984 14.0376L3.33417 16.9519V5.81014C3.33417 5.48181 3.46459 5.16692 3.69675 4.93476C3.92892 4.7026 4.24381 4.57217 4.57214 4.57217H19.4278Z"/></symbol>
+  <symbol id="refresh" viewBox="0 0 24 24"><path d="M12 20C9.76667 20 7.875 19.225 6.325 17.675C4.775 16.125 4 14.2333 4 12C4 9.76667 4.775 7.875 6.325 6.325C7.875 4.775 9.76667 4 12 4C13.15 4 14.25 4.2375 15.3 4.7125C16.35 5.1875 17.25 5.86667 18 6.75V4H20V11H13V9H17.2C16.6667 8.06667 15.9375 7.33333 15.0125 6.8C14.0875 6.26667 13.0833 6 12 6C10.3333 6 8.91667 6.58333 7.75 7.75C6.58333 8.91667 6 10.3333 6 12C6 13.6667 6.58333 15.0833 7.75 16.25C8.91667 17.4167 10.3333 18 12 18C13.2833 18 14.4417 17.6333 15.475 16.9C16.5083 16.1667 17.2333 15.2 17.65 14H19.75C19.2833 15.7667 18.3333 17.2083 16.9 18.325C15.4667 19.4417 13.8333 20 12 20Z"/></symbol>
+  <symbol id="splitview" viewBox="0 0 24 24"><path d="M13 5C13 4.45 13.1958 3.97917 13.5875 3.5875C13.9792 3.19583 14.45 3 15 3H19C19.55 3 20.0208 3.19583 20.4125 3.5875C20.8042 3.97917 21 4.45 21 5V19C21 19.55 20.8042 20.0208 20.4125 20.4125C20.0208 20.8042 19.55 21 19 21H15C14.45 21 13.9792 20.8042 13.5875 20.4125C13.1958 20.0208 13 19.55 13 19V5ZM15 5V19H19V5H15ZM3 5C3 4.45 3.19583 3.97917 3.5875 3.5875C3.97917 3.19583 4.45 3 5 3H9C9.55 3 10.0208 3.19583 10.4125 3.5875C10.8042 3.97917 11 4.45 11 5V19C11 19.55 10.8042 20.0208 10.4125 20.4125C10.0208 20.8042 9.55 21 9 21H5C4.45 21 3.97917 20.8042 3.5875 20.4125C3.19583 20.0208 3 19.55 3 19V5ZM5 5V19H9V5H5Z"/></symbol>
+  <symbol id="splitviewh" viewBox="0 0 24 24"><path d="M5 11C4.45 11 3.97917 10.8042 3.5875 10.4125C3.19583 10.0208 3 9.55 3 9V5C3 4.45 3.19583 3.97917 3.5875 3.5875C3.97917 3.19583 4.45 3 5 3H19C19.55 3 20.0208 3.19583 20.4125 3.5875C20.8042 3.97917 21 4.45 21 5V9C21 9.55 20.8042 10.0208 20.4125 10.4125C20.0208 10.8042 19.55 11 19 11H5ZM5 9H19V5H5V9ZM5 21C4.45 21 3.97917 20.8042 3.5875 20.4125C3.19583 20.0208 3 19.55 3 19V15C3 14.45 3.19583 13.9792 3.5875 13.5875C3.97917 13.1958 4.45 13 5 13H19C19.55 13 20.0208 13.1958 20.4125 13.5875C20.8042 13.9792 21 14.45 21 15V19C21 19.55 20.8042 20.0208 20.4125 20.4125C20.0208 20.8042 19.55 21 19 21H5ZM5 19H19V15H5V19Z"/></symbol>
+  <symbol id="sync" viewBox="0 0 24 24"><path d="M5.1 16.05C4.73333 15.4167 4.45833 14.7667 4.275 14.1C4.09167 13.4333 4 12.75 4 12.05C4 9.81667 4.775 7.91667 6.325 6.35C7.875 4.78333 9.76667 4 12 4H12.175L10.575 2.4L11.975 1L15.975 5L11.975 9L10.575 7.6L12.175 6H12C10.3333 6 8.91667 6.5875 7.75 7.7625C6.58333 8.9375 6 10.3667 6 12.05C6 12.4833 6.05 12.9083 6.15 13.325C6.25 13.7417 6.4 14.15 6.6 14.55L5.1 16.05ZM12.025 23L8.025 19L12.025 15L13.425 16.4L11.825 18H12C13.6667 18 15.0833 17.4125 16.25 16.2375C17.4167 15.0625 18 13.6333 18 11.95C18 11.5167 17.95 11.0917 17.85 10.675C17.75 10.2583 17.6 9.85 17.4 9.45L18.9 7.95C19.2667 8.58333 19.5417 9.23333 19.725 9.9C19.9083 10.5667 20 11.25 20 11.95C20 14.1833 19.225 16.0833 17.675 17.65C16.125 19.2167 14.2333 20 12 20H11.825L13.425 21.6L12.025 23Z"/></symbol>
+  <symbol id="trash" viewBox="0 0 24 24"><path d="M9.4 16.5L12 13.9L14.6 16.5L16 15.1L13.4 12.5L16 9.9L14.6 8.5L12 11.1L9.4 8.5L8 9.9L10.6 12.5L8 15.1L9.4 16.5ZM7 21C6.45 21 5.97917 20.8042 5.5875 20.4125C5.19583 20.0208 5 19.55 5 19V6H4V4H9V3H15V4H20V6H19V19C19 19.55 18.8042 20.0208 18.4125 20.4125C18.0208 20.8042 17.55 21 17 21H7ZM17 6H7V19H17V6Z"/></symbol>
+  <symbol id="unlock" viewBox="0 0 24 24"><path d="M6 20H18V10H6V20ZM13.4125 16.4125C13.8042 16.0208 14 15.55 14 15C14 14.45 13.8042 13.9792 13.4125 13.5875C13.0208 13.1958 12.55 13 12 13C11.45 13 10.9792 13.1958 10.5875 13.5875C10.1958 13.9792 10 14.45 10 15C10 15.55 10.1958 16.0208 10.5875 16.4125C10.9792 16.8042 11.45 17 12 17C12.55 17 13.0208 16.8042 13.4125 16.4125ZM6 22C5.45 22 4.97917 21.8042 4.5875 21.4125C4.19583 21.0208 4 20.55 4 20V10C4 9.45 4.19583 8.97917 4.5875 8.5875C4.97917 8.19583 5.45 8 6 8H13V6C13 4.61667 13.4875 3.4375 14.4625 2.4625C15.4375 1.4875 16.6167 1 18 1C19.3833 1 20.5625 1.4875 21.5375 2.4625C22.5125 3.4375 23 4.61667 23 6H21C21 5.16667 20.7083 4.45833 20.125 3.875C19.5417 3.29167 18.8333 3 18 3C17.1667 3 16.4583 3.29167 15.875 3.875C15.2917 4.45833 15 5.16667 15 6V8H18C18.55 8 19.0208 8.19583 19.4125 8.5875C19.8042 8.97917 20 9.45 20 10V20C20 20.55 19.8042 21.0208 19.4125 21.4125C19.0208 21.8042 18.55 22 18 22H6Z"/></symbol>
+  <symbol id="viewcode" viewBox="0 0 24 24"><path d="M8 18L2 12L8 6L9.425 7.425L4.825 12.025L9.4 16.6L8 18ZM16 18L14.575 16.575L19.175 11.975L14.6 7.4L16 6L22 12L16 18Z"/></symbol>
+  <symbol id="viewxml" viewBox="0 0 24 24"><path d="M6 17L1 12L6 7.00001L7.4 8.40001L3.825 12L7.4 15.6L6 17ZM10.45 20.3L8.55 19.7L13.55 3.70001L15.45 4.30001L10.45 20.3ZM18 17L16.6 15.6L20.175 12L16.6 8.40001L18 7.00001L23 12L18 17Z"/></symbol>
+  <symbol id="visible" viewBox="0 0 24 24"><path d="M15.1875 14.6875C16.0625 13.8125 16.5 12.75 16.5 11.5C16.5 10.25 16.0625 9.1875 15.1875 8.3125C14.3125 7.4375 13.25 7 12 7C10.75 7 9.6875 7.4375 8.8125 8.3125C7.9375 9.1875 7.5 10.25 7.5 11.5C7.5 12.75 7.9375 13.8125 8.8125 14.6875C9.6875 15.5625 10.75 16 12 16C13.25 16 14.3125 15.5625 15.1875 14.6875ZM10.0875 13.4125C9.5625 12.8875 9.3 12.25 9.3 11.5C9.3 10.75 9.5625 10.1125 10.0875 9.5875C10.6125 9.0625 11.25 8.8 12 8.8C12.75 8.8 13.3875 9.0625 13.9125 9.5875C14.4375 10.1125 14.7 10.75 14.7 11.5C14.7 12.25 14.4375 12.8875 13.9125 13.4125C13.3875 13.9375 12.75 14.2 12 14.2C11.25 14.2 10.6125 13.9375 10.0875 13.4125ZM5.35 16.9625C3.35 15.6042 1.9 13.7833 1 11.5C1.9 9.21667 3.35 7.39583 5.35 6.0375C7.35 4.67917 9.56667 4 12 4C14.4333 4 16.65 4.67917 18.65 6.0375C20.65 7.39583 22.1 9.21667 23 11.5C22.1 13.7833 20.65 15.6042 18.65 16.9625C16.65 18.3208 14.4333 19 12 19C9.56667 19 7.35 18.3208 5.35 16.9625ZM17.1875 15.5125C18.7625 14.5208 19.9667 13.1833 20.8 11.5C19.9667 9.81667 18.7625 8.47917 17.1875 7.4875C15.6125 6.49583 13.8833 6 12 6C10.1167 6 8.3875 6.49583 6.8125 7.4875C5.2375 8.47917 4.03333 9.81667 3.2 11.5C4.03333 13.1833 5.2375 14.5208 6.8125 15.5125C8.3875 16.5042 10.1167 17 12 17C13.8833 17 15.6125 16.5042 17.1875 15.5125Z"/></symbol>
+  <symbol id="chevron-left" viewBox="0 0 24 24"><path d="M16 22L6 12L16 2L17.775 3.775L9.55 12L17.775 20.225L16 22Z"/></symbol>
+  <symbol id="chevron-right" viewBox="0 0 24 24"><path d="M8 2L18 12L8 22L6.225 20.225L14.45 12L6.225 3.775L8 2Z"/></symbol>
+
+
+  <!--USE: <svg class="svg-ico"><use href="#ico-NAME"></use></svg> -->
+</svg>
+
+</body>
+</html>
